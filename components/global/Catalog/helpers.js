@@ -1,7 +1,7 @@
 export const formatCOP = (n) =>
   Number(n || 0).toLocaleString("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });
 
-// "10 ML (Decant)" -> 10
+// "19 cm" -> 19 (para ordenar medidas de mayor a menor)
 const ml = (size) => parseFloat(String(size.weight).replace(",", ".")) || 0;
 const bySize = (product) => [...(product.weightAndPrices || [])].sort((a, b) => ml(b) - ml(a));
 

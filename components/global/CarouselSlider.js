@@ -3,11 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-// Banners de HUMO Perfumería (public/sliders). Proporción ~2.36:1
+// Banners de Pandoras Latam (public/sliders). Proporción ~2.36:1
 const SLIDES = [
-  { src: "/sliders/ofertas-flash.png", alt: "Nuevos perfumes en ofertas flash - HUMO Perfumería", href: "/todo" },
-  { src: "/sliders/fragancias-de-autor.png", alt: "Nuevas fragancias de autor - HUMO Perfumería", href: "/todo" },
-  { src: "/sliders/nuevos-perfumes.png", alt: "¡Nuevos perfumes, nuevas sensaciones! - HUMO Perfumería", href: "/todo" },
+  { src: "/sliders/coleccion-charms.png", alt: "Mujer sonriendo con pulsera de charms dorados y anillos", href: "/todo" },
+  { src: "/sliders/regalos-navidad.png", alt: "Pulsera dorada con charms azules sobre fondo rosado navideño", href: "/todo" },
+  { src: "/sliders/charms-temporada.png", alt: "Pulsera dorada con charms de estrella, reno y trineo sobre satín rosado", href: "/todo" },
 ];
 
 const AUTOPLAY_MS = 5000;

@@ -63,7 +63,7 @@ function Recommended({ product, onNavigate }) {
           <FirstPurchasePrice price={price} compareAt={compareAt} />
           {hasSmall && (
             <span className="block text-[11px] text-humo-grey">
-              {/decant/i.test(small.weight) ? 'o decant desde ' : `o ${small.weight} por `}
+              {`o ${small.weight} por `}
               {formatCOP(small.priceUnit)}
             </span>
           )}
@@ -197,14 +197,14 @@ export default function WelcomePopup() {
           <section className="bg-humo-ink px-6 py-8 text-center text-white">
             <p className="text-[11px] uppercase tracking-[0.3em] text-humo-gold">{SALE.label}</p>
             <h2 id="bienvenida-titulo" className="mt-3 font-heading text-2xl uppercase leading-tight">
-              Bienvenido a HUMO Perfumería
+              Bienvenido a Pandoras Latam
             </h2>
             <p className="mt-4 font-heading text-[28px] font-semibold text-humo-gold">-{percent}% en toda la tienda</p>
             <p className="mx-auto mt-3 max-w-[300px] text-sm leading-relaxed text-white/85">
-              Frascos y decants con los precios ya rebajados, sin código. Válido hasta el {SALE.until}.
+              Pulseras y charms con los precios ya rebajados, sin código. Válido hasta el {SALE.until}.
             </p>
             <Link href="/todo" onClick={close} className="mt-6 inline-flex w-full max-w-[280px] items-center justify-center rounded-[5px] bg-white px-5 py-3 text-sm font-medium uppercase tracking-wider text-humo-ink transition-colors hover:bg-humo-gold-soft">
-              Ver perfumes
+              Ver pulseras y charms
             </Link>
             <p className="mt-3 text-[11px] text-white/60">
               No acumulable con otros descuentos. Ver{' '}
@@ -215,7 +215,7 @@ export default function WelcomePopup() {
           <section className="bg-humo-ink px-6 py-8 text-center text-white">
             <p className="text-[11px] uppercase tracking-[0.3em] text-humo-gold">Primera compra</p>
             <h2 id="bienvenida-titulo" className="mt-3 font-heading text-2xl uppercase leading-tight">
-              Bienvenido a HUMO Perfumería
+              Bienvenido a Pandoras Latam
             </h2>
             <p className="mt-4 font-heading text-[28px] font-semibold text-humo-gold">{percent}% de descuento</p>
             <p className="mx-auto mt-3 max-w-[300px] text-sm leading-relaxed text-white/85">

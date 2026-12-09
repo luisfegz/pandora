@@ -135,12 +135,12 @@ export default function SearchPage({ products, categories, initialQuery }) {
         <h1 className="font-heading text-xl uppercase tracking-wide text-humo-black md:text-[28px]">Buscar productos en nuestro sitio</h1>
         <form role="search" onSubmit={submit} className="mx-auto mt-6 flex max-w-[620px] gap-2">
           <label className="min-w-0 flex-1">
-            <span className="sr-only">Buscar perfumes</span>
+            <span className="sr-only">Buscar pulseras y charms</span>
             <input
               type="search"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder="Busca tu perfume, marca o aroma"
+              placeholder="Busca tu pulsera, charm o colección"
               autoFocus={!initialQuery}
               className="h-12 w-full rounded-[5px] border border-[#cfcfcf] bg-white px-4 text-base outline-none placeholder:text-humo-grey focus:border-humo-ink md:text-sm"
             />
@@ -255,8 +255,8 @@ export default function SearchPage({ products, categories, initialQuery }) {
             </div>
           ) : (
             <div className="py-16 text-center">
-              <p className="text-sm text-humo-grey">No encontramos perfumes con esa búsqueda.</p>
-              <p className="mt-1 text-xs text-humo-grey">Prueba con el nombre del perfume o la marca.</p>
+              <p className="text-sm text-humo-grey">No encontramos piezas con esa búsqueda.</p>
+              <p className="mt-1 text-xs text-humo-grey">Prueba con el nombre de la pulsera, el charm o la colección.</p>
               {activeCount > 0 && <button type="button" onClick={clearAll} className="humo-btn-outline mt-5">Quitar filtros</button>}
             </div>
           )}

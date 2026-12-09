@@ -5,7 +5,7 @@ import localFont from "next/font/local";
 import { CartContextProvider } from "../../components/global/CartContext.js";
 import WelcomePopup from "../../components/global/WelcomePopup.js";
 
-// HUMO Perfumería: Cinzel para títulos, Inter para texto
+// Pandoras Latam: Cinzel para títulos, Inter para texto
 
 const heading = localFont({
   src: "../fonts/Cinzel-Variable.ttf",

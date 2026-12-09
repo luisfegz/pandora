@@ -13,15 +13,15 @@ export const NAV_LINKS = [
   { name: 'Políticas', href: '/politicas' },
 ];
 
-// Logo provisional en texto: se reemplaza por la imagen cuando llegue el logo nuevo
+// Logo en texto de Pandoras Latam (se usa en header, footer y popup)
 export function HumoLogo({ className = '' }) {
   return (
     <span className={`flex flex-col items-center leading-none ${className}`}>
-      <span className='font-heading text-[28px] md:text-[34px] font-semibold tracking-[0.25em] text-humo-black'>
-        HUMO
+      <span className='whitespace-nowrap font-heading text-[19px] font-semibold tracking-[0.14em] text-humo-black min-[380px]:text-[22px] md:text-[32px] md:tracking-[0.22em]'>
+        PANDORAS
       </span>
       <span className='mt-1 text-[9px] md:text-[10px] tracking-[0.45em] text-humo-muted uppercase'>
-        Perfumería
+        Latam
       </span>
     </span>
   );
@@ -33,7 +33,7 @@ function AnnouncementBar() {
   return (
     <div className='relative bg-humo-ink text-white text-[11px] md:text-xs tracking-wide'>
       <p className='px-10 py-2 text-center'>
-        Envíos a todo Colombia · Fragancias 100% originales
+        Envíos a todo Colombia · Pandoras 100% originales
       </p>
       <button
         onClick={() => setOpen(false)}
@@ -105,7 +105,7 @@ const Navbar = () => {
 
       <div className='border-b border-humo-line'>
         {/* Fila superior: buscar | logo centrado | carrito */}
-        <div className='mx-auto grid h-[76px] md:h-[92px] max-w-[1400px] grid-cols-3 items-center px-4 md:px-10'>
+        <div className='mx-auto grid h-[76px] md:h-[92px] max-w-[1400px] grid-cols-[1fr_auto_1fr] gap-3 items-center px-4 md:px-10'>
           <div className='flex items-center gap-4'>
             <button
               className='md:hidden'
@@ -119,7 +119,7 @@ const Navbar = () => {
             </Link>
           </div>
 
-          <Link href='/' className='justify-self-center' aria-label='HUMO Perfumería - inicio'>
+          <Link href='/' className='justify-self-center' aria-label='Pandoras Latam - inicio'>
             <HumoLogo />
           </Link>
 

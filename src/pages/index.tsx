@@ -27,7 +27,7 @@ export default function Home({ newProducts, mainCategories }: HomeProps) {
     <main className="min-h-screen bg-white">
       <Navbar />
 
-      {/* Carrusel de banners HUMO */}
+      {/* Carrusel de banners Pandoras Latam */}
       <section className="w-full">
         <CarouselSlider />
       </section>

@@ -11,7 +11,7 @@ import { COUPON_KEY } from '../../components/global/WelcomePopup';
 import { FIRST_PURCHASE, SALE, firstPurchaseDiscount, isFirstPurchaseCode } from '../../lib/pricing.js';
 
 // Número que recibe los pedidos
-const ORDER_WHATSAPP = '573150556113';
+const ORDER_WHATSAPP = '573158659218';
 const SAVED_KEY = 'humo-datos-entrega';
 
 const DEPARTAMENTOS = [
@@ -260,7 +260,7 @@ export default function CartPage() {
     const message = [
       'Hola, me gustaría realizar un pedido con los siguientes detalles:',
       '',
-      ...available.map((l) => `- ${l.product.title} (Tamaño: ${l.item.weight}, Cantidad: ${l.item.quantity}): ${formatCOP(l.subtotal)}`),
+      ...available.map((l) => `- ${l.product.title} (Medida: ${l.item.weight}, Cantidad: ${l.item.quantity}): ${formatCOP(l.subtotal)}`),
       '',
       `Cantidad total de productos: ${units}`,
       onSale ? `${SALE.label} -${salePercent}% (hasta el ${SALE.until}), ya aplicada. Ahorro: ${formatCOP(saleSavings)}` : null,
@@ -296,8 +296,8 @@ export default function CartPage() {
           {cartLoaded ? (
             <>
               <h1 className="humo-title">Tu carrito está vacío</h1>
-              <p className="mt-3 text-sm text-humo-grey">Descubre nuestras fragancias y elige la tuya.</p>
-              <Link href="/todo" className="humo-btn mt-6">Ver perfumes</Link>
+              <p className="mt-3 text-sm text-humo-grey">Descubre nuestras pulseras y charms, y lleva la tuya.</p>
+              <Link href="/todo" className="humo-btn mt-6">Ver pulseras y charms</Link>
             </>
           ) : (
             <ClipLoader color="#b08d3c" size={40} />
@@ -348,7 +348,7 @@ export default function CartPage() {
                           )}
                           {size && <span className="shrink-0">{formatCOP(subtotal)}</span>}
                         </div>
-                        <p className="text-xs text-[#6b6b6b]">{item.weight}{product && !size && ' · Tamaño no disponible'}</p>
+                        <p className="text-xs text-[#6b6b6b]">{item.weight}{product && !size && ' · Medida no disponible'}</p>
 
                         <div className="mt-2 flex items-center gap-3">
                           {size && (

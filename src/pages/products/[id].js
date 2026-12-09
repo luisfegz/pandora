@@ -9,6 +9,7 @@ import ProductBox from '../../../components/global/NewProducts/ProductBox.js';
 import { CartContext } from '../../../components/global/CartContext.js';
 import { rememberViewed } from '../../../components/global/WelcomePopup.js';
 import FirstPurchasePrice from '../../../components/global/FirstPurchasePrice.js';
+import { SINGLE_SIZE } from '../../../lib/pricing.js';
 import { mongooseConnect } from '../../../lib/mongoose.js';
 import { Product } from '../../../models/Product.js';
 import { withCurrentPrices, withCurrentPricesAll } from '../../../lib/pricing.js';
@@ -18,24 +19,28 @@ const formatCOP = (n) =>
   Number(n || 0).toLocaleString('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
 
 const INFO = [
-  { icon: ShieldCheck, title: 'Fragancias 100% originales', text: 'En frasco completo o en decant.' },
+  { icon: ShieldCheck, title: 'Pandoras 100% originales', text: 'Piezas originales con su empaque.' },
   { icon: Truck, title: 'Envíos a todo Colombia', text: 'Coordinamos la entrega contigo.' },
   { icon: MessageCircle, title: 'Pedido por WhatsApp', text: 'Confirmas tu compra hablando con nosotros.' },
 ];
 
 const FAQ = [
   {
-    q: '¿Qué es un decant?',
-    a: 'Es una porción del perfume original, pasada a un envase pequeño con atomizador. Sirve para probar la fragancia o llevarla contigo sin comprar el frasco completo.',
+    q: '¿Cómo elijo la medida de mi pulsera?',
+    a: 'Mide tu muñeca con una cinta métrica justo debajo del hueso y súmale entre 1 y 2 cm para que quede cómoda con charms. Si tienes dudas, escríbenos por WhatsApp y te ayudamos.',
+  },
+  {
+    q: '¿Cómo cuido mis piezas?',
+    a: 'Guárdalas secas y por separado, y quítatelas antes de bañarte, nadar o aplicar cremas o perfume. Límpialas con un paño suave para plata o joyería.',
   },
   {
     q: '¿Cómo hago mi pedido?',
-    a: 'Elige el tamaño, añádelo al carrito y completa tus datos de entrega. Al finalizar se abre WhatsApp con el resumen de tu pedido para confirmarlo.',
+    a: 'Elige la medida, añádela al carrito y completa tus datos de entrega. Al finalizar se abre WhatsApp con el resumen de tu pedido para confirmarlo.',
   },
 ];
 
 export default function ProductPage({ product, categoryName, related }) {
-  // key: al pasar de un perfume a otro se reinician foto, tamaño y cantidad
+  // key: al pasar de una pieza a otra se reinician foto, tamaño y cantidad
   return <ProductView key={product._id} product={product} categoryName={categoryName} related={related} />;
 }
 
@@ -55,7 +60,7 @@ function ProductView({ product, categoryName, related }) {
   const details = [
     ...Object.entries(product.properties || {}),
     ['Categoría', categoryName],
-    ['Tamaños', sizes.map((s) => s.weight).join(' · ')],
+    ['Medidas', sizes.filter((s) => s.weight !== SINGLE_SIZE).map((s) => s.weight).join(' · ')],
   ].filter(([, value]) => value);
 
   const handleAddToCart = () => {
@@ -92,9 +97,9 @@ function ProductView({ product, categoryName, related }) {
               <FirstPurchasePrice size="lg" price={selected ? selected.priceUnit : product.price} compareAt={selected ? selected.compareAt : product.compareAtPrice} />
             </div>
 
-            {sizes.length > 0 && (
+            {sizes.length > 0 && !(sizes.length === 1 && sizes[0].weight === SINGLE_SIZE) && (
               <fieldset className="mt-6">
-                <legend className="mb-2 text-sm">Tamaño: <span className="font-medium">{selected?.weight}</span></legend>
+                <legend className="mb-2 text-sm">Medida: <span className="font-medium">{selected?.weight}</span></legend>
                 <div className="grid grid-cols-3 gap-2 md:gap-3">
                   {sizes.map((size) => {
                     const isActive = size.weight === selected?.weight;
@@ -164,14 +169,14 @@ function ProductView({ product, categoryName, related }) {
         </section>
 
         <section className="mx-auto max-w-[1100px] pb-16">
-          <h2 className="border-b border-humo-line pb-4 font-heading text-xl uppercase text-humo-black md:text-[25px]">Descripción olfativa</h2>
+          <h2 className="border-b border-humo-line pb-4 font-heading text-xl uppercase text-humo-black md:text-[25px]">Descripción</h2>
           <div className="grid grid-cols-1 gap-10 pt-8 md:grid-cols-2 md:gap-16">
             <div className="min-w-0">
               <h3 className="mb-4 font-heading text-base text-humo-black">Descripción</h3>
               <p className="whitespace-pre-line break-words text-sm leading-relaxed text-[#555555]">{product.description}</p>
             </div>
             <div className="min-w-0">
-              <h3 className="mb-4 font-heading text-base text-humo-black">Acerca del perfume</h3>
+              <h3 className="mb-4 font-heading text-base text-humo-black">Acerca de la pieza</h3>
               <dl className="border-t border-humo-line">
                 {details.map(([name, value]) => (
                   <div key={name} className="grid grid-cols-[110px_1fr] gap-4 border-b border-humo-line py-3 text-sm">

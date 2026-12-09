@@ -2,8 +2,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { formatCOP, mainSize, smallestSize } from "./helpers";
 import FirstPurchasePrice from "../FirstPurchasePrice";
+import { SINGLE_SIZE } from "../../../lib/pricing.js";
 
-// Card del catálogo: marca, nombre, precio del frasco y precio del tamaño más pequeño
+// Card del catálogo: marca, nombre, precio de la medida principal y de la más pequeña
 export default function CatalogCard({ product }) {
   const { _id, title, images = [], properties } = product;
   const [photo, setPhoto] = useState(0);
@@ -48,12 +49,12 @@ export default function CatalogCard({ product }) {
           <FirstPurchasePrice
             price={main ? main.priceUnit : product.price}
             compareAt={main ? main.compareAt : product.compareAtPrice}
-            prefix={main?.weight && <span className="text-[11px] text-humo-grey">{main.weight}</span>}
+            prefix={main?.weight && main.weight !== SINGLE_SIZE && <span className="text-[11px] text-humo-grey">{main.weight}</span>}
           />
         </div>
         {hasSmall && (
           <p className="mt-1 text-[11px] text-humo-grey">
-            {/decant/i.test(small.weight) ? "o decant desde " : `o ${small.weight} por `}
+            {`o ${small.weight} por `}
             {formatCOP(small.priceUnit)}
           </p>
         )}

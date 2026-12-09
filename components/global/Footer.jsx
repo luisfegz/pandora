@@ -4,10 +4,11 @@ import { Truck, ShieldCheck, RefreshCcw, MessageCircle } from "lucide-react";
 import { Alert, AlertTitle, AlertDescription } from "../ui/alert";
 import { HumoLogo } from "./Navbar";
 
-// Datos de contacto de HUMO Perfumería
-export const WHATSAPP_NUMBER = "3150556113";
-export const STORE_EMAIL = "humoperfumeria.co@gmail.com";
-export const STORE_ADDRESS = "Calle 31 # 7-35, Cali, Colombia";
+// Datos de contacto de Pandoras Latam
+export const WHATSAPP_NUMBER = "3158659218";
+// PENDIENTE: correo y dirección de Pandoras Latam
+export const STORE_EMAIL = "";
+export const STORE_ADDRESS = "";
 const SOCIAL = [
   { name: "Instagram", icon: "logo-instagram", link: "#" },
   { name: "Facebook", icon: "logo-facebook", link: "#" },
@@ -35,8 +36,8 @@ const COLUMNS = [
     title: "Ayuda & contacto",
     links: [
       { name: "Escríbenos por WhatsApp", href: `https://wa.me/57${WHATSAPP_NUMBER}` },
-      { name: STORE_EMAIL, href: `mailto:${STORE_EMAIL}` },
-      { name: STORE_ADDRESS }, // solo texto
+      STORE_EMAIL && { name: STORE_EMAIL, href: `mailto:${STORE_EMAIL}` },
+      STORE_ADDRESS && { name: STORE_ADDRESS }, // solo texto
       { name: "Tu carrito", href: "/cart" },
     ],
   },
@@ -82,7 +83,7 @@ const Footer = () => {
       setTimeout(() => setAlertVisible(false), 3000);
       return;
     }
-    const message = `Hola, mi número es ${userNumber} y quiero unirme al club de HUMO Perfumería para recibir promociones.`;
+    const message = `Hola, mi número es ${userNumber} y quiero unirme al club de Pandoras Latam para recibir promociones.`;
     window.open(`https://wa.me/57${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
   };
 
@@ -126,7 +127,7 @@ const Footer = () => {
         <div className="flex flex-col items-center sm:items-start gap-4">
           <HumoLogo className="sm:items-start" />
           <p className="text-xs leading-relaxed text-humo-muted text-center sm:text-left">
-            Perfumes originales para hombre, mujer y unisex.
+            Pulseras, charms y joyería Pandora 100% originales.
           </p>
           <div className="flex gap-3 text-xl">
             {SOCIAL.map((s) => (
@@ -148,7 +149,7 @@ const Footer = () => {
           <div key={col.title} className="text-center sm:text-left">
             <h3 className="mb-4 text-[13px] font-semibold uppercase tracking-[0.12em]">{col.title}</h3>
             <ul className="space-y-2.5">
-              {col.links.map((l) => (
+              {col.links.filter(Boolean).map((l) => (
                 <li key={l.name} className="break-words text-[13px] text-humo-grey">
                   {!l.href ? (
                     l.name
@@ -167,7 +168,7 @@ const Footer = () => {
       </div>
 
       <div className="border-t border-humo-line py-5 text-center text-xs text-humo-muted">
-        © {new Date().getFullYear()} HUMO Perfumería. Todos los derechos reservados.
+        © {new Date().getFullYear()} Pandoras Latam. Todos los derechos reservados.
       </div>
     </footer>
   );

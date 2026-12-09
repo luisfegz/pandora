@@ -9,22 +9,28 @@ import { FIRST_PURCHASE, SALE } from '../../lib/pricing.js';
 // resaltado en la página para que no se olvide.
 // ─────────────────────────────────────────────────────────────────────────────
 const STORE = {
-  nombreComercial: 'HUMO Perfumería',
-  razonSocial: 'Luis Felipe Peñuela',
-  direccion: 'Calle 31 # 7-35, Cali, Colombia',
-  correo: 'humoperfumeria.co@gmail.com',
-  whatsapp: '+57 315 055 6113',
-  horario: 'Lunes a domingo, de 8:00 a. m. a 9:00 p. m.',
+  nombreComercial: 'Pandoras Latam',
+  razonSocial: 'PENDIENTE: titular',
+  direccion: 'PENDIENTE: dirección',
+  correo: 'PENDIENTE: correo',
+  whatsapp: '+57 315 865 9218',
+  horario: 'PENDIENTE: horario de atención',
 };
-const UPDATED = '7 de diciembre de 2026';
+const UPDATED = '9 de diciembre de 2026';
 
 const pending = (value) =>
   value.includes('PENDIENTE') ? <mark className="rounded bg-[#fde9e8] px-1 text-[#a12a24]">{value}</mark> : value;
 
+// Correo: enlace si ya existe, marca PENDIENTE si no
+const Mail = () =>
+  STORE.correo.includes('PENDIENTE') ? pending(STORE.correo) : (
+    <a href={`mailto:${STORE.correo}`} className="text-humo-gold-dark underline underline-offset-2">{STORE.correo}</a>
+  );
+
 const SECTIONS = [
   { id: 'comercio', title: 'Información del comercio' },
   { id: 'terminos', title: 'Términos y condiciones' },
-  { id: 'productos', title: 'Productos, originalidad y decants' },
+  { id: 'productos', title: 'Productos, originalidad y cuidado' },
   { id: 'precios-pagos', title: 'Precios y medios de pago' },
   { id: 'envios', title: 'Envíos y entregas' },
   { id: 'retracto', title: 'Derecho de retracto' },
@@ -42,7 +48,6 @@ const LAWS = [
   ['Ley 527 de 1999', 'Validez de los mensajes de datos y del comercio electrónico.'],
   ['Ley 1581 de 2012 y Decreto 1377 de 2013', 'Protección de datos personales (hábeas data).'],
   ['Ley 2300 de 2023', 'Horarios y frecuencia de los contactos comerciales a los consumidores.'],
-  ['Decisión 833 de 2018 de la Comunidad Andina', 'Régimen de los productos cosméticos (incluye perfumes), vigilado en Colombia por el INVIMA.'],
 ];
 
 function Section({ id, title, n, children }) {
@@ -134,21 +139,11 @@ export default function PoliticasPage() {
 
           <S id="productos">
             <ul>
-              <li>Vendemos fragancias originales. No vendemos réplicas ni imitaciones.</li>
-              <li>
-                Los perfumes son productos cosméticos sujetos a la normativa andina de cosméticos y a la vigilancia del INVIMA.
-                Los frascos completos se entregan en su presentación original del fabricante.
-              </li>
-              <li>
-                Los <strong>decants</strong> son porciones de un perfume original, fraccionadas por nosotros en atomizadores de
-                5 ml o 10 ml a partir de frascos originales. No son envases del fabricante: lo que garantizamos es que el contenido
-                corresponde al perfume indicado.
-              </li>
-              <li>
-                Cuando la descripción mencione que una fragancia está “inspirada en” otra, es solo una referencia olfativa: no
-                significa relación comercial con esa marca.
-              </li>
-              <li>Antes de usar un perfume, prueba en una zona pequeña de la piel si tienes piel sensible o alergias. Úsalo solo de forma externa y mantenlo lejos del fuego y del alcance de los niños.</li>
+              <li>Vendemos pulseras, charms y joyería Pandora originales. No vendemos réplicas ni imitaciones.</li>
+              <li>Cada pieza se entrega en su presentación original. Las fotos son de nuestras propias piezas; el color y el brillo pueden variar levemente según la pantalla.</li>
+              <li>Las medidas (por ejemplo, el largo de una pulsera) se indican en la ficha de cada producto. Si tienes dudas sobre tu medida, escríbenos antes de comprar.</li>
+              <li>Para cuidar tus piezas, guárdalas secas y por separado, y quítatelas antes de bañarte, nadar o aplicar cremas o perfume. Límpialas con un paño suave para joyería.</li>
+              <li>Si tienes alergia a algún metal, revisa el material indicado en la descripción del producto antes de comprar.</li>
             </ul>
           </S>
 
@@ -161,7 +156,7 @@ export default function PoliticasPage() {
                 El pago con tarjeta todavía no está disponible.
               </li>
               <li>
-                <strong>{SALE.label}:</strong> {SALE.period}, todos los productos (frascos y decants) tienen un{' '}
+                <strong>{SALE.label}:</strong> {SALE.period}, todos los productos (pulseras y charms) tienen un{' '}
                 {Math.round(SALE.rate * 100)}% de descuento sobre su precio regular, ya aplicado en la tienda y sin código. El precio
                 tachado es el precio regular vigente, que es el que se cobra fuera de la oferta. Al terminar el plazo los productos
                 vuelven a su precio regular. No incluye el envío y no se acumula con el código de primera compra.
@@ -187,15 +182,13 @@ export default function PoliticasPage() {
 
           <S id="retracto">
             <p>
-              El artículo 47 de la Ley 1480 de 2011 permite retractarse de las compras a distancia dentro de los cinco (5) días
-              hábiles siguientes a la entrega. La misma norma excluye de este derecho, entre otros, los <strong>bienes de uso
-              personal</strong>, categoría en la que están los perfumes.
+              El artículo 47 de la Ley 1480 de 2011 te permite retractarte de las compras a distancia dentro de los cinco (5) días
+              hábiles siguientes a la entrega.
             </p>
             <p>
-              Aun así, aceptamos el retracto de <strong>frascos completos sellados, sin abrir ni usar y en su empaque original</strong>,
-              si nos escribes dentro de esos cinco (5) días hábiles. Los costos de transporte de la devolución corren por tu cuenta y
-              te reintegramos el valor pagado dentro de los treinta (30) días calendario siguientes. Los decants y los productos
-              abiertos o usados no admiten retracto.
+              Para hacerlo, escríbenos dentro de ese plazo y devuélvenos la pieza <strong>sin usar, en el mismo estado en que la
+              recibiste y con su empaque original</strong>. Los costos de transporte de la devolución corren por tu cuenta y te
+              reintegramos el valor pagado dentro de los treinta (30) días calendario siguientes a tu solicitud.
             </p>
           </S>
 
@@ -205,18 +198,19 @@ export default function PoliticasPage() {
               Ley 1480 de 2011. Ninguna condición de estas políticas la limita. Aplica, por ejemplo, si:
             </p>
             <ul>
-              <li>El producto llega roto, derramado o con el atomizador defectuoso.</li>
-              <li>Recibes un producto, tamaño o presentación diferente al que pediste.</li>
+              <li>La pieza llega rota, con el broche o el cierre defectuoso, o con piedras o detalles sueltos.</li>
+              <li>Recibes una pieza, medida o presentación diferente a la que pediste.</li>
               <li>Tienes dudas sobre la originalidad del producto.</li>
             </ul>
             <p>
-              Para hacerla efectiva, escríbenos por WhatsApp o al correo <a href={`mailto:${STORE.correo}`} className="text-humo-gold-dark underline underline-offset-2">{STORE.correo}</a> con tu número de pedido, fotos o video del producto y del empaque.
+              Para hacerla efectiva, escríbenos por WhatsApp o al correo <Mail /> con tu número de pedido, fotos o video del producto y del empaque.
               Responderemos dentro de los quince (15) días hábiles que prevé la ley y, según el caso, repararemos (por ejemplo, el
-              atomizador), cambiaremos el producto o devolveremos el dinero. Si la garantía procede, nosotros asumimos el envío.
+              broche), cambiaremos el producto o devolveremos el dinero. Si la garantía procede, nosotros asumimos el envío.
             </p>
             <p>
-              <strong>Cambios por gusto:</strong> como los perfumes son de uso personal, no hacemos cambios porque el aroma no fue de tu
-              agrado. Te recomendamos probar primero la fragancia en decant.
+              <strong>Cambios de medida:</strong> si la pulsera no te queda, escríbenos dentro de los cinco (5) días hábiles
+              siguientes a la entrega. Si la pieza está sin usar y con su empaque, revisamos el cambio por otra medida según
+              disponibilidad. El envío de ese cambio corre por tu cuenta.
             </p>
           </S>
 
@@ -234,7 +228,7 @@ export default function PoliticasPage() {
 
           <S id="datos-personales">
             <p>
-              {STORE.razonSocial}, titular de{' '}
+              {pending(STORE.razonSocial)}, titular de{' '}
               {STORE.nombreComercial}, es responsable del tratamiento de los datos personales recogidos en este sitio, conforme a la
               Ley 1581 de 2012 y sus decretos reglamentarios.
             </p>
@@ -248,7 +242,7 @@ export default function PoliticasPage() {
             </ul>
             <p><strong>Tus derechos:</strong> conocer, actualizar y rectificar tus datos; pedir prueba de la autorización; ser informado del uso que les damos; revocar la autorización o pedir que los suprimamos; y presentar quejas ante la Superintendencia de Industria y Comercio.</p>
             <p>
-              Para ejercerlos escríbenos al correo <a href={`mailto:${STORE.correo}`} className="text-humo-gold-dark underline underline-offset-2">{STORE.correo}</a> o al WhatsApp {STORE.whatsapp}. Atendemos las consultas en un máximo de diez
+              Para ejercerlos escríbenos al correo <Mail /> o al WhatsApp {pending(STORE.whatsapp)}. Atendemos las consultas en un máximo de diez
               (10) días hábiles y los reclamos en un máximo de quince (15) días hábiles.
             </p>
             <p>
@@ -268,7 +262,7 @@ export default function PoliticasPage() {
 
           <S id="pqr">
             <p>
-              Puedes presentar peticiones, quejas o reclamos por WhatsApp ({STORE.whatsapp}) o al correo <a href={`mailto:${STORE.correo}`} className="text-humo-gold-dark underline underline-offset-2">{STORE.correo}</a>,
+              Puedes presentar peticiones, quejas o reclamos por WhatsApp ({pending(STORE.whatsapp)}) o al correo <Mail />,
               indicando tu nombre, cédula, número de pedido y la descripción de la situación. Responderemos dentro de los quince (15)
               días hábiles siguientes.
             </p>

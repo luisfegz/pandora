@@ -144,7 +144,7 @@ export default function Catalog({ title, categories = [], activeId = null, produ
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Busca tu perfume o marca"
+              placeholder="Busca tu pulsera, charm o colección"
               className="h-11 w-full rounded-[5px] border border-humo-line bg-white pl-10 pr-3 text-base outline-none placeholder:text-humo-grey focus:border-humo-ink md:text-sm"
             />
           </label>
@@ -186,10 +186,10 @@ export default function Catalog({ title, categories = [], activeId = null, produ
         ) : (
           <div className="py-16 text-center">
             <p className="text-sm text-humo-grey">
-              {products.length === 0 ? "Todavía no hay perfumes en esta categoría." : "No encontramos perfumes con esa búsqueda."}
+              {products.length === 0 ? "Todavía no hay piezas en esta categoría." : "No encontramos piezas con esa búsqueda."}
             </p>
             {products.length === 0 ? (
-              <Link href="/categorias" className="humo-btn-outline mt-5">Ver todos los perfumes</Link>
+              <Link href="/categorias" className="humo-btn-outline mt-5">Ver todas las piezas</Link>
             ) : (
               <button type="button" onClick={clearAll} className="humo-btn-outline mt-5">Quitar búsqueda y filtros</button>
             )}
